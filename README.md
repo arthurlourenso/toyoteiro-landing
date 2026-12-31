@@ -1,6 +1,6 @@
 # Toyoteiro: landing page
 
-Página de apresentação do Toyoteiro, app para motorista que faz passeio e transfer na Rota das Emoções. Minha primeira landing page.
+Página de apresentação do Toyoteiro, controle de frota para quem faz passeio e transfer na Rota das Emoções, com um carro só ou vários. Minha primeira landing page.
 
 ## O que tem aqui
 
@@ -32,7 +32,7 @@ Procure por `PREENCHER` no `index.html`. Esses pontos não aparecem para quem vi
 - [ ] Frases de quem usa, com nome e cidade (só reais e com autorização)
 - [ ] Cidade-base, no rodapé
 - [ ] Política de privacidade e termos de uso
-- [ ] Preço, na seção "Quanto custa?" e nas dúvidas
+- [ ] O que está incluído no valor e em quanto tempo a conta fica pronta, na seção "Quanto custa?"
 
 ## Publicar
 
