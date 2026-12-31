@@ -22,7 +22,7 @@ Dê dois cliques no `index.html`. Ele abre no navegador.
 - **Número do WhatsApp:** procure por `WHATS` no fim do `index.html`.
 - **Cores:** ficam em `:root`, no começo do CSS.
 - **Endereço da página:** se mudar, troque também em `og:url` e `og:image`, no começo do `index.html`. É o que mostra a imagem quando o link é enviado no WhatsApp.
-- **Dores, passos e funções:** são as listas `dores`, `passos` e `props`, no JavaScript. Mude o texto da lista e a página se atualiza.
+- **Dores, etapas e funções:** são as listas `dores`, `passos` e `props`, no JavaScript. Mude o texto da lista e a página se atualiza.
 
 ## O que falta preencher
 
