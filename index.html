@@ -280,7 +280,10 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=zap(a.dataset.wa);a.ta
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,telas=[...$('fx').children],ps=[...$('ps').children],camadas=[...document.querySelectorAll('[data-py]')];
 let fila=0;
 const anda=()=>{fila=0;const y=scrollY,h=innerHeight;
-if(!calmo&&y<h*1.4){$('carro').style.transform=`translateX(${Math.min(y*.55,innerWidth*.5)}px)`;camadas.forEach(c=>c.setAttribute('transform',`translate(0 ${y*c.dataset.py})`))}
+if(!calmo&&y<h*1.8){
+// A picape só anda enquanto está na tela: começa quando aparece embaixo e termina quando some em cima.
+const c=$('carro'),cw=c.getBoundingClientRect().width,topo=c.parentElement.offsetHeight-cw*.4,ini=Math.max(0,topo-h+40),k=Math.max(0,Math.min(1,(y-ini)/(topo-ini)));
+c.style.transform=`translateX(${k*(innerWidth<900?innerWidth*.95-cw-12:innerWidth*.45)}px)`;camadas.forEach(c=>c.setAttribute('transform',`translate(0 ${y*c.dataset.py})`))}
 const r=$('ps').getBoundingClientRect(),t=Math.max(0,Math.min(1,(h*.5-r.top)/r.height));$('mk').style.transform=`translateY(${t*(r.height-40)}px)`;
 let k=0;ps.forEach((p,i)=>{if(p.getBoundingClientRect().top<h*.5)k=i});telas.forEach((e,i)=>e.classList.toggle('on',i===k||i===0&&k===0))};
 const pede=()=>{fila||(fila=requestAnimationFrame(anda))};
