@@ -64,6 +64,8 @@ nav{display:none;gap:26px;font-weight:600;font-size:16px}nav a{padding:10px 0}na
 
 /* Tela larga: a duna do fundo desce para não passar atrás do texto. */
 @media(min-width:1500px){.ab .cena circle+path{translate:0 66px}}
+/* As rodas giram conforme a distância que a picape anda (--giro vem do JavaScript). */
+.roda{transform-box:fill-box;transform-origin:center;transform:rotate(var(--giro,0rad))}
 section{padding-block:clamp(60px,8vw,112px)}
 .in{max-width:44em;margin-top:16px;color:var(--cinza);font-size:18px}
 
@@ -128,17 +130,24 @@ footer{background:var(--terra);color:#cbbfb2;font-size:15px}footer .w{display:fl
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="zap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" d="M9 7.6c.5 0 .8.2 1 .8l.5 1.2c.1.4-.6 1-.6 1.2.4 1.2 1.6 2.3 2.9 2.8.3 0 .9-1 1.3-.9l1.5.7c.5.3.4 1.500-.3 2.100-2.700 1.800-8.200-3-7.400-6.700.2-.7.6-1.200 1.100-1.200z"/></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.500" fill="currentColor"/><path d="M7 12.500l3.300 3.300L17 9" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pic" viewBox="0 0 260 104">
-<path d="M124 16h44M130 16v-5h32v5" stroke="#1f1b18" stroke-width="3" fill="none"/>
-<path d="M10 68V46q0-4 4-4h84l15-21q3-4 8-4h43q6 0 10 4l19 21 42 6q12 2 13 14v10q0 4-4 4H14q-4 0-4-8z" fill="#fff"/>
-<path d="M10 60h238v12q0 4-4 4H14q-4 0-4-8z" fill="#e6d6c8"/>
-<path d="M106 42l11-16q2-3 5-3h20v19zM148 23h15q4 0 7 3l15 16h-37z" fill="#38424a"/>
-<path d="M122 23h10l-12 19h-9zM156 23h7l9 19h-6z" fill="#fff" opacity=".18"/>
-<path d="M98 42v32M145 23v51M190 44v28" stroke="#cdbbab" stroke-width="1.500"/>
-<path d="M14 42h84M126 50h11M172 50h11" stroke="#a89685" stroke-width="2.500"/>
-<path d="M236 50q9 2 11 9h-11z" fill="#ffd27a"/><path d="M10 48h6v10h-6z" fill="#c8361c"/><path d="M228 68h22v8h-22zM6 70h14v7H6z" fill="#4b423b"/><path d="M82 76h92" stroke="#4b423b" stroke-width="4"/>
-<path d="M30 76a23 23 0 0 1 46 0zM182 76a23 23 0 0 1 46 0z" fill="#2a2420"/>
-<g fill="#1f1b18"><circle cx="53" cy="79" r="19"/><circle cx="205" cy="79" r="19"/></g><g fill="#c9bdb1"><circle cx="53" cy="79" r="9.500"/><circle cx="205" cy="79" r="9.500"/></g><g fill="#4b423b"><circle cx="53" cy="79" r="3.500"/><circle cx="205" cy="79" r="3.500"/></g>
+<symbol id="pic" viewBox="0 0 260 134">
+<!-- Picape de passeio: capota de lona, canos pretos e passageiros na carroceria. -->
+<path d="M30 20V72M64 18V72" stroke="#4b423b" stroke-width="3"/>
+<path d="M28 74V60q0-8 8-8t8 8v14z" fill="#1f8a94"/><circle cx="36" cy="43.500" r="6.500" fill="#a86b45"/><path d="M29.2 43q0-8 6.800-8t6.800 7q-7 1-9-1.500-1.500 2.500-4.600 2.500z" fill="#2a2420"/><path d="M50 74V60q0-8 8-8t8 8v14z" fill="#d98452"/><circle cx="58" cy="43.500" r="6.500" fill="#7a4a30"/><path d="M51.2 43q0-8 6.800-8t6.800 7q-7 1-9-1.500-1.500 2.500-4.600 2.500z" fill="#1f1b18"/><path d="M72 74V60q0-8 8-8t8 8v14z" fill="#f6f3ec"/><circle cx="80" cy="43.500" r="6.500" fill="#c98d63"/><path d="M73.2 43q0-8 6.800-8t6.800 7q-7 1-9-1.500-1.500 2.500-4.600 2.500z" fill="#4b2e20"/>
+<path d="M12 58h84" stroke="#2a2420" stroke-width="4.500" stroke-linecap="round"/>
+<path d="M16 22V74M50 20V74M93 20V74M136 22V50" stroke="#1f1b18" stroke-width="5" stroke-linecap="round"/>
+<path d="M7 25Q8 14 20 10Q72-3 126 11Q143 15 145 25Q76 13 7 25z" fill="#4b423b"/><path d="M7 25Q76 13 145 25L144 29Q76 17 8 29z" fill="#2a2420"/>
+<path d="M20 12Q72 0 124 13" stroke="#7a6c60" stroke-width="1.500" fill="none"/>
+<path d="M10 98V76q0-4 4-4h84l13-20q3-5 9-5h44q7 0 11 5l17 20 42 6q12 2 13 14v10q0 4-4 4H14q-4 0-4-6z" fill="#fff"/>
+<path d="M10 90h238v12q0 4-4 4H14q-4 0-4-6z" fill="#e6d6c8"/>
+<path d="M107 72l10-16q2-3 5-3h20v19zM148 53h16q4 0 7 3l14 16h-37z" fill="#38424a"/>
+<path d="M124 53h9l-12 19h-8zM157 53h7l9 19h-6z" fill="#fff" opacity=".18"/>
+<path d="M98 72v32M145 53v51M190 74v28" stroke="#cdbbab" stroke-width="1.500"/>
+<path d="M12 72h86" stroke="#2a2420" stroke-width="3"/><path d="M127 80h11M172 80h11" stroke="#a89685" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M180 69h9q3 0 3 4v3h-9q-3 0-3-4z" fill="#a89685"/>
+<path d="M236 80q9 2 11 9h-11z" fill="#ffd27a"/><path d="M10 78h6v10h-6z" fill="#c8361c"/><path d="M228 98h22v8h-22zM6 100h14v7H6z" fill="#4b423b"/><path d="M80 108h97" stroke="#2a2420" stroke-width="5" stroke-linecap="round"/>
+<path d="M30 106a23 23 0 0 1 46 0zM182 106a23 23 0 0 1 46 0z" fill="#2a2420"/>
+<g class="roda"><circle cx="53" cy="109" r="19" fill="#1f1b18"/><circle cx="53" cy="109" r="12.500" fill="#6b6058"/><g stroke="#1f1b18" stroke-width="3.600"><path d="M53 109V96.500" transform="rotate(0 53 109)"/><path d="M53 109V96.500" transform="rotate(60 53 109)"/><path d="M53 109V96.500" transform="rotate(120 53 109)"/><path d="M53 109V96.500" transform="rotate(180 53 109)"/><path d="M53 109V96.500" transform="rotate(240 53 109)"/><path d="M53 109V96.500" transform="rotate(300 53 109)"/></g><circle cx="53" cy="109" r="3.500" fill="#a89685"/></g><g class="roda"><circle cx="205" cy="109" r="19" fill="#1f1b18"/><circle cx="205" cy="109" r="12.500" fill="#6b6058"/><g stroke="#1f1b18" stroke-width="3.600"><path d="M205 109V96.500" transform="rotate(0 205 109)"/><path d="M205 109V96.500" transform="rotate(60 205 109)"/><path d="M205 109V96.500" transform="rotate(120 205 109)"/><path d="M205 109V96.500" transform="rotate(180 205 109)"/><path d="M205 109V96.500" transform="rotate(240 205 109)"/><path d="M205 109V96.500" transform="rotate(300 205 109)"/></g><circle cx="205" cy="109" r="3.500" fill="#a89685"/></g>
 </symbol></defs></svg>
 
 <header><div class="w">
@@ -165,7 +174,7 @@ footer{background:var(--terra);color:#cbbfb2;font-size:15px}footer .w{display:fl
 </div>
 <div class="fone"><img src="img/painel.webp" width="750" height="1560" alt="Painel do Toyoteiro com o passeio de hoje para Atins, às 8h, e quanto falta receber"></div></div>
 <svg class="cena frente" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 492Q260 440 560 496T1080 500Q1290 476 1440 440V561H0z" fill="#f6f3ec"/><path d="M560 496Q800 552 1080 500Q900 556 720 548Q620 540 560 496z" fill="#e6d3bb"/></svg>
-<svg class="carro" id="carro" viewBox="0 0 260 104" aria-hidden="true"><ellipse cx="130" cy="98" rx="122" ry="5" fill="#7d2a12" opacity=".28"/><use href="#pic"/></svg>
+<svg class="carro" id="carro" viewBox="0 0 260 134" aria-hidden="true"><ellipse cx="130" cy="128" rx="122" ry="5" fill="#7d2a12" opacity=".28"/><use href="#pic"/></svg>
 </div>
 
 <section id="dores"><div class="w">
@@ -177,7 +186,7 @@ footer{background:var(--terra);color:#cbbfb2;font-size:15px}footer .w{display:fl
 <section class="dia" id="dia"><div class="w">
 <h2>Um serviço, da reserva ao fechamento do mês</h2>
 <p class="in">Você registra uma vez e usa a mesma informação até o fim do mês.</p>
-<div class="hist"><div class="pista" aria-hidden="true"><i id="mk"><svg viewBox="0 0 260 104"><use href="#pic"/></svg></i></div>
+<div class="hist"><div class="pista" aria-hidden="true"><i id="mk"><svg viewBox="0 0 260 134"><use href="#pic"/></svg></i></div>
 <div id="ps"></div><div class="fixo" aria-hidden="true"><div class="fone" id="fx"></div></div></div>
 <p class="nota">Telas reais do app, com empresa, clientes e valores de exemplo.</p>
 </div></section>
@@ -282,9 +291,10 @@ let fila=0;
 const anda=()=>{fila=0;const y=scrollY,h=innerHeight;
 if(!calmo&&y<h*1.8){
 // A picape só anda enquanto está na tela: começa quando aparece embaixo e termina quando some em cima.
-const c=$('carro'),cw=c.getBoundingClientRect().width,topo=c.parentElement.offsetHeight-cw*.4,ini=Math.max(0,topo-h+40),k=Math.max(0,Math.min(1,(y-ini)/(topo-ini)));
-c.style.transform=`translateX(${k*(innerWidth<900?innerWidth*.95-cw-12:innerWidth*.45)}px)`;camadas.forEach(c=>c.setAttribute('transform',`translate(0 ${y*c.dataset.py})`))}
-const r=$('ps').getBoundingClientRect(),t=Math.max(0,Math.min(1,(h*.5-r.top)/r.height));$('mk').style.transform=`translateY(${t*(r.height-40)}px)`;
+const c=$('carro'),cw=c.getBoundingClientRect().width,topo=c.parentElement.offsetHeight-cw*.52,ini=Math.max(0,topo-h+40),k=Math.max(0,Math.min(1,(y-ini)/(topo-ini)));
+const dx=k*(innerWidth<900?innerWidth*.95-cw-12:innerWidth*.45);
+c.style.transform=`translateX(${dx}px)`;c.style.setProperty('--giro',dx/(19*cw/260)+'rad');camadas.forEach(c=>c.setAttribute('transform',`translate(0 ${y*c.dataset.py})`))}
+const r=$('ps').getBoundingClientRect(),t=Math.max(0,Math.min(1,(h*.5-r.top)/r.height));$('mk').style.transform=`translateY(${t*(r.height-40)}px)`;calmo||$('mk').style.setProperty('--giro',t*(r.height-40)/8+'rad');
 let k=0;ps.forEach((p,i)=>{if(p.getBoundingClientRect().top<h*.5)k=i});telas.forEach((e,i)=>e.classList.toggle('on',i===k||i===0&&k===0))};
 const pede=()=>{fila||(fila=requestAnimationFrame(anda))};
 addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);anda();
