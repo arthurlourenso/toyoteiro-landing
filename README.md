@@ -1,6 +1,6 @@
 # Toyoteiro: landing page
 
-Página de apresentação do Toyoteiro, app de gestão pra frota de turismo. Minha primeira landing page.
+Página de apresentação do Toyoteiro, app para motorista que faz passeio e transfer na Rota das Emoções. Minha primeira landing page.
 
 ## O que tem aqui
 
@@ -22,7 +22,17 @@ Dê dois cliques no `index.html`. Ele abre no navegador.
 - **Número do WhatsApp:** procure por `WHATS` no fim do `index.html`.
 - **Cores:** ficam em `:root`, no começo do CSS.
 - **Endereço da página:** se mudar, troque também em `og:url` e `og:image`, no começo do `index.html`. É o que mostra a imagem quando o link é enviado no WhatsApp.
-- **Dores, passos e soluções:** são as listas `dores`, `passos` e `props`, no JavaScript. Mude o texto da lista e a página se atualiza.
+- **Dores, passos e funções:** são as listas `dores`, `passos` e `props`, no JavaScript. Mude o texto da lista e a página se atualiza.
+
+## O que falta preencher
+
+Procure por `PREENCHER` no `index.html`. Esses pontos não aparecem para quem visita a página:
+
+- [ ] Foto própria da Rota das Emoções, no lugar do desenho da abertura
+- [ ] Frases de quem usa, com nome e cidade (só reais e com autorização)
+- [ ] Cidade-base, no rodapé
+- [ ] Política de privacidade e termos de uso
+- [ ] Preço, na seção "Quanto custa?" e nas dúvidas
 
 ## Publicar
 
