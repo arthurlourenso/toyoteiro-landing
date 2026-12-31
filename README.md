@@ -30,9 +30,8 @@ Procure por `PREENCHER` no `index.html`. Esses pontos não aparecem para quem vi
 
 - [ ] Foto própria da Rota das Emoções, no lugar do desenho da abertura
 - [ ] Frases de quem usa, com nome e cidade (só reais e com autorização)
-- [ ] Cidade-base, no rodapé
 - [ ] Política de privacidade e termos de uso
-- [ ] O que está incluído no valor e em quanto tempo a conta fica pronta, na seção "Quanto custa?"
+- [ ] Em quanto tempo a conta fica pronta, na seção "Quanto custa?"
 
 ## Publicar
 
